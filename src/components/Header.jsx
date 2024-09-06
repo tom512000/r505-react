@@ -9,10 +9,10 @@ function Header() {
         <Toolbar disableGutters>
           <ChecklistRoundedIcon
             sx={{
-              display: { xs: "none", md: "flex" },
+              padding: 0.5,
               borderRadius: 50,
               backgroundColor: "#9B27B0",
-              padding: 1,
+              fontSize: 28,
               color: "#1976D2",
             }}
           />
