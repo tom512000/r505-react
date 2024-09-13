@@ -1,21 +1,18 @@
-import React, { useState } from "react";
+import React from "react";
 import { ThemeProvider } from "@mui/material/styles";
 import { CssBaseline } from "@mui/material";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Main from "./components/Main";
-import { lightTheme, darkTheme } from "./themes/index";
+import useTheme from "./themes/useTheme";
 
 function App() {
-  const [useTheme, setUseTheme] = useState(lightTheme);
-  const toggleTheme = () => {
-    setUseTheme(useTheme === lightTheme ? darkTheme : lightTheme);
-  };
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <ThemeProvider theme={darkTheme}>
+    <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Header />
+      <Header toggleTheme={toggleTheme} />
       <Main />
       <Footer />
     </ThemeProvider>
