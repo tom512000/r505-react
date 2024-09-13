@@ -13,7 +13,6 @@ function Main() {
         display: "flex",
         justifyContent: "center",
         marginTop: 2,
-        backgroundColor: "white",
       }}
     >
       <Button

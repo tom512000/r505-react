@@ -5,15 +5,15 @@ import ChecklistRoundedIcon from "@mui/icons-material/ChecklistRounded";
 function Header() {
   return (
     <AppBar position="static">
-      <Container maxWidth="xl">
-        <Toolbar disableGutters>
+      <Container maxWidth="xl" sx={{ backgroundColor: "primary.main" }}>
+        <Toolbar disableGutters sx={{ backgroundColor: "primary.main" }}>
           <ChecklistRoundedIcon
+            color="primary"
             sx={{
               padding: 0.5,
               borderRadius: 50,
-              backgroundColor: "#9B27B0",
               fontSize: 28,
-              color: "#1976D2",
+              backgroundColor: "secondary.main",
             }}
           />
           <Typography
