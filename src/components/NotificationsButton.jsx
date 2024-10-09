@@ -9,7 +9,7 @@ function NotificationsButton() {
   ).length;
 
   return (
-    <IconButton badgeContent={counter} aria-label="notifications">
+    <IconButton aria-label="notifications">
       <Badge badgeContent={counter} color="primary">
         <NotificationsIcon sx={{ color: "tertiary" }} />
       </Badge>

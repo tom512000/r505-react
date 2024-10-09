@@ -3,6 +3,7 @@ import { Provider } from "react-redux";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Main from "./components/Main";
+import Toast from "./components/Toast";
 import { ThemeProvider } from "./context/theme/Provider";
 import store from "./store";
 
@@ -13,6 +14,7 @@ function App() {
         <Header />
         <Main />
         <Footer />
+        <Toast />
       </ThemeProvider>
     </Provider>
   );
