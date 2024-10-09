@@ -31,9 +31,17 @@ const notificationsSlice = createSlice({
         (notification) => notification.id !== action.payload.id,
       );
     },
+    clearAllNotifications: (state) => {
+      // eslint-disable-next-line no-param-reassign
+      state.notifications = [];
+    },
   },
 });
 
-export const { addNotification, hideNotification, removeNotification } =
-  notificationsSlice.actions;
+export const {
+  addNotification,
+  hideNotification,
+  removeNotification,
+  clearAllNotifications,
+} = notificationsSlice.actions;
 export default notificationsSlice.reducer;
