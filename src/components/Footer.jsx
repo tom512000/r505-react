@@ -2,8 +2,8 @@ import React from "react";
 import { AppBar, Toolbar, Container, IconButton } from "@mui/material";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import WbSunnyIcon from "@mui/icons-material/WbSunny";
-import NotificationsIcon from "@mui/icons-material/Notifications";
 import { useThemeContext } from "../context/theme/Provider";
+import NotificationsButton from "./NotificationsButton";
 
 function Footer() {
   const { theme, toggleTheme } = useThemeContext();
@@ -34,9 +34,7 @@ function Footer() {
               <DarkModeIcon sx={{ color: "tertiary" }} />
             )}
           </IconButton>
-          <IconButton aria-label="notifications">
-            <NotificationsIcon sx={{ color: "tertiary" }} />
-          </IconButton>
+          <NotificationsButton />
         </Toolbar>
       </Container>
     </AppBar>
