@@ -12,7 +12,7 @@
   - ✓ 5. Un contexte pour les thèmes clair/sombre
 - TP2. Gestion de notifications.
   - ✓ 1. Installation de Redux Toolkit
-  - ✘ 2. Ajout d'un magasin de données
+  - ✓ 2. Ajout d'un magasin de données
   - ✘ 3. Création et mise à disposition du magasin de données
   - ✘ 4. Utilisation du magasin de données
   - ✘ 5. Affichage des notifications créées
