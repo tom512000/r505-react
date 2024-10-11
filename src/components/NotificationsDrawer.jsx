@@ -4,11 +4,9 @@ import {
   List,
   ListItem,
   ListItemText,
-  IconButton,
   Alert,
   Button,
 } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
 import { useDispatch, useSelector } from "react-redux";
 import {
   removeNotification,
@@ -28,6 +26,7 @@ function NotificationsDrawer({ isOpen, toggleDrawer }) {
 
   const handleClearAll = () => {
     dispatch(clearAllNotifications());
+    toggleDrawer();
   };
 
   return (

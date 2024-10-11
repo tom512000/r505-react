@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import { Badge, IconButton } from "@mui/material";
 import { useSelector } from "react-redux";
-import NotificationsDrawer from "./NotificationsDrawer"; // Import du Drawer
+import NotificationsDrawer from "./NotificationsDrawer";
 
 function NotificationsButton() {
   const [isDrawerOpen, setDrawerOpen] = useState(false);

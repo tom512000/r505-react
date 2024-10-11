@@ -16,5 +16,5 @@
   - ✓ 3. Création et mise à disposition du magasin de données
   - ✓ 4. Utilisation du magasin de données
   - ✓ 5. Affichage des notifications créées
-  - ✘ 6. Affichage des notifications de l'application
-  - ✘ 7. Derniers ajustements
+  - ✓ 6. Affichage des notifications de l'application
+  - ✓ 7. Derniers ajustements
