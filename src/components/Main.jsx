@@ -10,7 +10,6 @@ import { useGetCurrentUser } from "../store/slices/tasks";
 
 function Main() {
   const dispatch = useDispatch();
-
   const handleNotification = (content, type) => {
     dispatch(
       addNotification({
@@ -57,55 +56,60 @@ function Main() {
         >
           UNAUTHORIZED
         </Button>
-      ) : null}
-      <Button
-        variant="outlined"
-        sx={{
-          marginX: 0.5,
-          fontFamily: "roboto",
-          fontWeight: 700,
-        }}
-        startIcon={<ErrorIcon />}
-        onClick={() => handleNotification("Erreur détectée", "error")}
-      >
-        ERROR
-      </Button>
-      <Button
-        variant="outlined"
-        sx={{
-          marginX: 0.5,
-          fontFamily: "roboto",
-          fontWeight: 700,
-        }}
-        startIcon={<WarningAmberIcon />}
-        onClick={() => handleNotification("Avertissement émis", "warning")}
-      >
-        WARNING
-      </Button>
-      <Button
-        variant="outlined"
-        sx={{
-          marginX: 0.5,
-          fontFamily: "roboto",
-          fontWeight: 700,
-        }}
-        startIcon={<InfoIcon />}
-        onClick={() => handleNotification("Information importante", "info")}
-      >
-        INFO
-      </Button>
-      <Button
-        variant="outlined"
-        sx={{
-          marginX: 0.5,
-          fontFamily: "roboto",
-          fontWeight: 700,
-        }}
-        startIcon={<CheckCircleOutlineIcon />}
-        onClick={() => handleNotification("Succès de l'opération", "success")}
-      >
-        SUCCESS
-      </Button>
+      ) : (
+        <div>
+          <Button
+            variant="outlined"
+            sx={{
+              marginX: 0.5,
+              fontFamily: "roboto",
+              fontWeight: 700,
+            }}
+            startIcon={<ErrorIcon />}
+            onClick={() => handleNotification("Erreur détectée", "error")}
+          >
+            ERROR
+          </Button>
+          <Button
+            variant="outlined"
+            sx={{
+              marginX: 0.5,
+              fontFamily: "roboto",
+              fontWeight: 700,
+            }}
+            startIcon={<WarningAmberIcon />}
+            onClick={() => handleNotification("Avertissement émis", "warning")}
+          >
+            WARNING
+          </Button>
+          <Button
+            variant="outlined"
+            sx={{
+              marginX: 0.5,
+              fontFamily: "roboto",
+              fontWeight: 700,
+            }}
+            startIcon={<InfoIcon />}
+            onClick={() => handleNotification("Information importante", "info")}
+          >
+            INFO
+          </Button>
+          <Button
+            variant="outlined"
+            sx={{
+              marginX: 0.5,
+              fontFamily: "roboto",
+              fontWeight: 700,
+            }}
+            startIcon={<CheckCircleOutlineIcon />}
+            onClick={() =>
+              handleNotification("Succès de l'opération", "success")
+            }
+          >
+            SUCCESS
+          </Button>
+        </div>
+      )}
     </Container>
   );
 }

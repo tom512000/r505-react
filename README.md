@@ -20,11 +20,12 @@
   - ✓ 7. Derniers ajustements
 - TP4. JSON Web Token (JWT)
   - ✘ 1. Utilisation de RTK Query et obtention des données de l'utilisateur
-  - ✘ 2. Authentification de l'utilisateurMise en place du « service worker »
-  - ✘ 3. Obtention des jetons d'authentification
-  - ✘ 4. Récupération automatique de l'utilisateur connecté
-  - ✘ 5. Durée de vie du JWT et détection de déconnexion
-  - ✘ 6. Rafraîchissement du jeton d'authentification
-  - ✘ 7. Gestion des images protégées
-  - ✘ 8. Déconnexion de l'utilisateur
-  - ✘ 9. Se souvenir de l'utilisateur
+  - ✘ 2. Authentification de l'utilisateur
+  - ✘ 3. Mise en place du « service worker »
+  - ✘ 4. Obtention des jetons d'authentification
+  - ✘ 5. Récupération automatique de l'utilisateur connecté
+  - ✘ 6. Durée de vie du JWT et détection de déconnexion
+  - ✘ 7. Rafraîchissement du jeton d'authentification
+  - ✘ 8. Gestion des images protégées
+  - ✘ 9. Déconnexion de l'utilisateur
+  - ✘ 10. Se souvenir de l'utilisateur
