@@ -18,3 +18,13 @@
   - ✓ 5. Affichage des notifications créées
   - ✓ 6. Affichage des notifications de l'application
   - ✓ 7. Derniers ajustements
+- TP4. JSON Web Token (JWT)
+  - ✘ 1. Utilisation de RTK Query et obtention des données de l'utilisateur
+  - ✘ 2. Authentification de l'utilisateurMise en place du « service worker »
+  - ✘ 3. Obtention des jetons d'authentification
+  - ✘ 4. Récupération automatique de l'utilisateur connecté
+  - ✘ 5. Durée de vie du JWT et détection de déconnexion
+  - ✘ 6. Rafraîchissement du jeton d'authentification
+  - ✘ 7. Gestion des images protégées
+  - ✘ 8. Déconnexion de l'utilisateur
+  - ✘ 9. Se souvenir de l'utilisateur
