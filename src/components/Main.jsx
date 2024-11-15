@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Container, Button } from "@mui/material";
 import InfoIcon from "@mui/icons-material/Info";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
@@ -6,6 +6,7 @@ import ErrorIcon from "@mui/icons-material/Error";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import { useDispatch } from "react-redux";
 import { addNotification } from "../store/slices/notifications";
+import { useGetCurrentUser } from "../store/slices/tasks";
 
 function Main() {
   const dispatch = useDispatch();
@@ -19,6 +20,16 @@ function Main() {
     );
   };
 
+  const { error } = useGetCurrentUser(undefined);
+  useEffect(() => {
+    if (error) {
+      console.error(
+        "Erreur lors de la récupération des données utilisateur :",
+        error,
+      );
+    }
+  }, [error]);
+
   return (
     <Container
       maxWidth="xl"
@@ -28,6 +39,25 @@ function Main() {
         marginTop: 2,
       }}
     >
+      {error ? (
+        <Button
+          variant="outlined"
+          sx={{
+            marginX: 0.5,
+            fontFamily: "roboto",
+            fontWeight: 700,
+          }}
+          startIcon={<ErrorIcon />}
+          onClick={() =>
+            handleNotification(
+              "Erreur lors de la récupération des données utilisateur",
+              "error",
+            )
+          }
+        >
+          UNAUTHORIZED
+        </Button>
+      ) : null}
       <Button
         variant="outlined"
         sx={{
