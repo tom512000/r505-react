@@ -21,22 +21,6 @@ function Main() {
   }
 
   const { error } = useGetCurrentUser(undefined);
-  if (error) {
-    return (
-      <Container
-        maxWidth="xl"
-        sx={{
-          height: "100%",
-          minHeight: "100vh",
-          display: "flex",
-          justifyContent: "center",
-          marginTop: 2,
-        }}
-      >
-        <LoginForm />
-      </Container>
-    );
-  }
 
   return (
     <Container
@@ -49,23 +33,7 @@ function Main() {
       }}
     >
       {error ? (
-        <Button
-          variant="outlined"
-          sx={{
-            marginX: 0.5,
-            fontFamily: "roboto",
-            fontWeight: 700,
-          }}
-          startIcon={<ErrorIcon />}
-          onClick={() =>
-            handleNotification(
-              "Erreur lors de la récupération des données utilisateur",
-              "error",
-            )
-          }
-        >
-          UNAUTHORIZED
-        </Button>
+        <LoginForm />
       ) : (
         <div>
           <Button

@@ -9,7 +9,17 @@ export const tasksApi = createApi({
     getCurrentUser: builder.query({
       query: () => "/me",
     }),
+    authenticate: builder.mutation({
+      query: ({ login, password }) => ({
+        url: "/auth",
+        method: "POST",
+        body: { login, password },
+      }),
+    }),
   }),
 });
 
-export const { useGetCurrentUserQuery: useGetCurrentUser } = tasksApi;
+export const {
+  useGetCurrentUserQuery: useGetCurrentUser,
+  useAuthenticateMutation,
+} = tasksApi;
