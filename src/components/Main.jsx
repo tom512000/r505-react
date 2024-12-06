@@ -1,5 +1,5 @@
 import React from "react";
-import { Container, Button } from "@mui/material";
+import { Container, Button, CircularProgress } from "@mui/material";
 import InfoIcon from "@mui/icons-material/Info";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 import ErrorIcon from "@mui/icons-material/Error";
@@ -8,6 +8,7 @@ import { useDispatch } from "react-redux";
 import { addNotification } from "../store/slices/notifications";
 import { useGetCurrentUser } from "../store/slices/tasks";
 import LoginForm from "./LoginForm";
+import useRegisterSw from "../serviceWorker/RegisterSw";
 
 function Main() {
   const dispatch = useDispatch();
@@ -21,6 +22,17 @@ function Main() {
   }
 
   const { error } = useGetCurrentUser(undefined);
+
+  const isSwRegistered = useRegisterSw({
+    serviceWorkerPath: "/sw.js",
+    onNotification: (notification) => {
+      handleNotification(notification, "info");
+    },
+  });
+
+  if (!isSwRegistered) {
+    return <CircularProgress />;
+  }
 
   return (
     <Container
