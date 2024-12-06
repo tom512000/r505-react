@@ -16,20 +16,22 @@ export default function registerSw({ serviceWorkerPath, onNotification }) {
           );
           if (registration.installing) {
             console.log("Installation du Service Worker en cours");
-            onNotification();
+            onNotification("Installation du Service Worker en cours");
           } else if (registration.waiting) {
             console.log("Service Worker installé");
-            onNotification();
+            onNotification("Service Worker installé");
           } else if (registration.active) {
             console.log("Service Worker actif");
-            onNotification();
+            onNotification("Service Worker actif");
           }
           setIsSwRegistered(true);
         } catch (error) {
           console.error(
             `L'enregistrement du Service Worker a échoué : ${error}`,
           );
-          onNotification();
+          onNotification(
+            `L'enregistrement du Service Worker a échoué : ${error}`,
+          );
         }
       }
     };
