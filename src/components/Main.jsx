@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Container, Button } from "@mui/material";
 import InfoIcon from "@mui/icons-material/Info";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
@@ -7,32 +7,42 @@ import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import { useDispatch } from "react-redux";
 import { addNotification } from "../store/slices/notifications";
 import { useGetCurrentUser } from "../store/slices/tasks";
+import LoginForm from "./LoginForm";
 
 function Main() {
   const dispatch = useDispatch();
-  const handleNotification = (content, type) => {
+  function handleNotification(content, type) {
     dispatch(
       addNotification({
         content,
         type,
       }),
     );
-  };
+  }
 
   const { error } = useGetCurrentUser(undefined);
-  useEffect(() => {
-    if (error) {
-      console.error(
-        "Erreur lors de la récupération des données utilisateur :",
-        error,
-      );
-    }
-  }, [error]);
+  if (error) {
+    return (
+      <Container
+        maxWidth="xl"
+        sx={{
+          height: "100%",
+          minHeight: "100vh",
+          display: "flex",
+          justifyContent: "center",
+          marginTop: 2,
+        }}
+      >
+        <LoginForm />
+      </Container>
+    );
+  }
 
   return (
     <Container
       maxWidth="xl"
       sx={{
+        minHeight: "100vh",
         display: "flex",
         justifyContent: "center",
         marginTop: 2,
