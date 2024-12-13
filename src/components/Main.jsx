@@ -25,8 +25,8 @@ function Main() {
 
   const isSwRegistered = useRegisterSw({
     serviceWorkerPath: "/sw.js",
-    onNotification: (notification) => {
-      handleNotification(notification, "info");
+    onNotification: (notification, info) => {
+      handleNotification(notification, info);
     },
   });
 
