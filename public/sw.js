@@ -1,5 +1,3 @@
-console.log("Service Worker !");
-
 // eslint-disable-next-line no-unused-vars
 let accessToken = null;
 // eslint-disable-next-line no-unused-vars
@@ -46,5 +44,3 @@ self.addEventListener("fetch", (event) => {
     );
   }
 });
-
-self.skipWaiting();

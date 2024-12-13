@@ -15,6 +15,14 @@ export const tasksApi = createApi({
         method: "POST",
         body: { login, password },
       }),
+      endpoints: () => ({
+        getUser: builder.query({
+          async queryFn() {
+            const user = await fetch("/me");
+            return user.data ? { data: user.data } : { error: user.error };
+          },
+        }),
+      }),
     }),
   }),
 });
