@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   Button,
   Checkbox,
@@ -8,20 +8,31 @@ import {
   Input,
 } from "@mui/material";
 import { useAuthenticateMutation } from "../store/slices/tasks";
+import {useDispatch} from "react-redux";
 
 export default function LoginForm() {
-  const [login, setLogin] = useState("");
-  const [password, setPassword] = useState("");
-  const [authenticate] = useAuthenticateMutation();
+  const [authenticate, { isLoading, isError }] = useAuthenticateMutation();
 
   function handleSubmit(event) {
     event.preventDefault();
 
-    authenticate({ login, password }).then(console.log).catch(console.error);
+    authenticate({
+      login: event.currentTarget.id.value,
+      password: event.currentTarget.pw.value,
+    })
+      .then((response) => {
+        if (response.error) {
+          console.error("Erreur d'authentification :", response.error);
+        } else {
+          console.log("Utilisateur connecté :", response.data);
+        }
+      })
+      .catch(console.error);
   }
 
   return (
     <form
+      method="post"
       onSubmit={handleSubmit}
       style={{
         width: "100%",
@@ -34,30 +45,24 @@ export default function LoginForm() {
       }}
     >
       <FormControl sx={{ width: "250px" }}>
-        <Input
-          type="text"
-          placeholder="Identifiant"
-          name="id"
-          onChange={(e) => setLogin(e.target.value)}
-          required
-        >
+        <Input type="text" placeholder="Identifiant" name="id" required>
           Identifiant
         </Input>
       </FormControl>
       <FormControl sx={{ width: "250px", mt: 2 }}>
-        <Input
-          type="password"
-          placeholder="Mot de passe"
-          name="pw"
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        >
+        <Input type="password" placeholder="Mot de passe" name="pw" required>
           Mot de passe
         </Input>
       </FormControl>
-      <Button type="submit" variant="contained" sx={{ width: "250px", mt: 3 }}>
-        Se connecter
+      <Button
+        type="submit"
+        disabled={isLoading}
+        variant="contained"
+        sx={{ width: "250px", mt: 3 }}
+      >
+        {isLoading ? "Connexion en cours..." : "Se connecter"}
       </Button>
+      {isError && <p style={{ color: "red" }}>Erreur de connexion</p>}
       <FormGroup sx={{ width: "250px" }} aria-label="position" row>
         <FormControlLabel
           value="bottom"

@@ -10,19 +10,24 @@ export const tasksApi = createApi({
       query: () => "/me",
     }),
     authenticate: builder.mutation({
-      query: ({ login, password }) => ({
-        url: "/auth",
-        method: "POST",
-        body: { login, password },
-      }),
-      endpoints: () => ({
-        getUser: builder.query({
-          async queryFn() {
-            const user = await fetch("/me");
-            return user.data ? { data: user.data } : { error: user.error };
-          },
-        }),
-      }),
+      async queryFn(
+        { login, password },
+        _queryApi,
+        _extraOptions,
+        fetchWithBQ,
+      ) {
+        const { error } = await fetchWithBQ({
+          url: "/auth",
+          method: "POST",
+          body: { login, password },
+        });
+
+        if (error) {
+          return { error };
+        }
+
+        return fetchWithBQ("/me");
+      },
     }),
   }),
 });

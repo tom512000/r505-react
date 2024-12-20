@@ -14,6 +14,7 @@ export default function registerSw({ serviceWorkerPath, onNotification }) {
               scope: "/",
             },
           );
+
           if (registration.installing) {
             console.log("Installation du Service Worker en cours");
             onNotification("Installation du Service Worker en cours");
@@ -23,13 +24,16 @@ export default function registerSw({ serviceWorkerPath, onNotification }) {
           } else if (registration.active) {
             console.log("Service Worker actif");
             onNotification("Service Worker actif");
-            navigator.serviceWorker.addEventListener("message", (event) => {
-              const { type, level, message } = event.data;
-              if (type === "notification") {
-                onNotification(level, message);
-              }
-            });
           }
+
+          navigator.serviceWorker.addEventListener("message", (event) => {
+            const { type, level, message } = event.data;
+            console.log(event);
+            if (type === "notification") {
+              onNotification(level, message);
+            }
+          });
+
           setIsSwRegistered(true);
         } catch (error) {
           console.error(
